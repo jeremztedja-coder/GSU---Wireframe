@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSU Course Registration — Annotated Wireframes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --navy: #002A5C;
+  --navy-light: #0A3F7A;
+  --gold: #C69214;
+  --gold-light: #F5E6A3;
+  --red: #B91C1C;
+  --red-light: #FEE2E2;
+  --green: #15803D;
+  --green-light: #DCFCE7;
+  --amber: #B45309;
+  --amber-light: #FEF3C7;
+  --blue: #1D4ED8;
+  --blue-light: #DBEAFE;
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-400: #94A3B8;
+  --gray-500: #64748B;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1E293B;
+  --gray-900: #0F172A;
+  --annotation: #EA580C;
+  --annotation-bg: #FFF7ED;
+  --annotation-border: #FED7AA;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow: 0 4px 16px rgba(0,42,92,.1);
+  --shadow-lg: 0 10px 40px rgba(0,42,92,.15);
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body { font-family: 'DM Sans', sans-serif; background: #DDE3EE; color: var(--gray-800); min-height: 100vh; }
+
+/* ══════ SHELL NAV ══════ */
+.shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+.topbar {
+  background: var(--navy);
+  color: white;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 2.5px solid var(--gold);
+}
+.topbar-brand { display: flex; align-items: center; gap: 10px; padding-right: 24px; border-right: 1px solid rgba(255,255,255,.15); }
+.brand-mark { width: 34px; height: 34px; background: var(--gold); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 13px; color: var(--navy); letter-spacing: -0.5px; }
+.brand-text { font-size: 14px; font-weight: 600; letter-spacing: .3px; }
+.brand-sub { font-size: 10px; color: rgba(255,255,255,.55); margin-top: 1px; }
+
+.topbar-nav { display: flex; height: 54px; padding-left: 4px; flex: 1; }
+.tnav-item { display: flex; align-items: center; padding: 0 16px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.65); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -2.5px; transition: all .18s; white-space: nowrap; }
+.tnav-item:hover { color: white; background: rgba(255,255,255,.05); }
+.tnav-item.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.user-pill { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); padding: 5px 10px 5px 5px; border-radius: 20px; cursor: pointer; }
+.user-avatar { width: 26px; height: 26px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--navy); }
+.user-name { font-size: 12px; color: rgba(255,255,255,.85); }
+
+/* ══════ LAYOUT ══════ */
+.layout { display: flex; flex: 1; }
+.sidebar {
+  width: 220px;
+  background: white;
+  border-right: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  position: sticky;
+  top: 54px;
+  height: calc(100vh - 54px);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.sidebar-section { padding: 0 12px; margin-bottom: 4px; }
+.sidebar-label { font-size: 10px; font-weight: 700; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase; padding: 8px 8px 4px; }
+.sidebar-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--gray-600); font-weight: 500; transition: all .15s; margin-bottom: 1px; }
+.sidebar-item:hover { background: var(--gray-100); color: var(--gray-800); }
+.sidebar-item.active { background: #EEF3FA; color: var(--navy); font-weight: 600; }
+.sidebar-icon { font-size: 15px; width: 20px; text-align: center; }
+.sidebar-badge { margin-left: auto; background: var(--red); color: white; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; }
+.sidebar-badge.amber { background: var(--amber); }
+.sidebar-badge.green { background: var(--green); }
+.status-bar { margin-top: auto; padding: 12px 16px; border-top: 1px solid var(--gray-200); }
+.status-item { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--gray-500); }
+.status-val { font-weight: 600; color: var(--gray-700); }
+
+.main { flex: 1; padding: 24px; overflow-y: auto; }
+
+/* ══════ SCREEN SECTIONS ══════ */
+.screen-section { display: none; }
+.screen-section.active { display: block; }
+
+.page-header { margin-bottom: 20px; }
+.page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
+.page-title { font-size: 22px; font-weight: 700; color: var(--gray-900); }
+.page-subtitle { font-size: 13px; color: var(--gray-500); }
+.breadcrumb { font-size: 12px; color: var(--gray-400); margin-bottom: 6px; }
+.breadcrumb span { color: var(--gray-600); }
+
+/* ══════ CARDS ══════ */
+.card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.card-header { padding: 14px 18px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; }
+.card-title { font-size: 14px; font-weight: 700; color: var(--gray-800); }
+.card-body { padding: 16px 18px; }
+
+/* ══════ BUTTONS ══════ */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .15s; font-family: inherit; white-space: nowrap; }
+.btn-primary { background: var(--navy); color: white; }
+.btn-primary:hover { background: var(--navy-light); }
+.btn-secondary { background: white; color: var(--gray-700); border: 1.5px solid var(--gray-300); }
+.btn-secondary:hover { background: var(--gray-50); border-color: var(--gray-400); }
+.btn-danger { background: var(--red); color: white; }
+.btn-danger:hover { background: #991B1B; }
+.btn-success { background: var(--green); color: white; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-icon { padding: 6px; border-radius: 5px; background: transparent; color: var(--gray-500); border: 1px solid transparent; cursor: pointer; transition: all .15s; font-size: 14px; }
+.btn-icon:hover { background: var(--gray-100); color: var(--gray-700); }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ══════ FORMS ══════ */
+.form-row { display: grid; gap: 14px; margin-bottom: 14px; }
+.form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--gray-600); }
+.form-label sup { color: var(--red); }
+.form-input, .form-select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--gray-300); border-radius: 6px; font-size: 13px; font-family: inherit; color: var(--gray-800); background: white; transition: border-color .15s; }
+.form-input:focus, .form-select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0,42,92,.08); }
+.form-hint { font-size: 11px; color: var(--gray-400); }
+.form-error { font-size: 11px; color: var(--red); }
+
+/* ══════ SEARCH / FILTER BAR ══════ */
+.filter-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.search-wrap { position: relative; flex: 1; min-width: 220px; }
+.search-wrap .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 14px; pointer-events: none; }
+.search-input { width: 100%; padding: 8px 10px 8px 32px; border: 1.5px solid var(--gray-300); border-radius: 6px; font-size: 13px; font-family: inherit; background: white; transition: border-color .15s; }
+.search-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0,42,92,.08); }
+.filter-select { padding: 8px 10px; border: 1.5px solid var(--gray-300); border-radius: 6px; font-size: 13px; font-family: inherit; background: white; color: var(--gray-700); cursor: pointer; min-width: 130px; }
+.filter-select:focus { outline: none; border-color: var(--navy); }
+.results-count { font-size: 12px; color: var(--gray-500); white-space: nowrap; }
+
+/* ══════ TABLE ══════ */
+.table-wrap { overflow-x: auto; border-radius: 0 0 var(--radius) var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead { background: var(--gray-50); }
+th { padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; border-bottom: 1.5px solid var(--gray-200); white-space: nowrap; user-select: none; }
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: var(--navy); background: var(--gray-100); }
+th .sort-icon { margin-left: 4px; opacity: .4; }
+th.sorted { color: var(--navy); }
+th.sorted .sort-icon { opacity: 1; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--gray-50); }
+tr.selected td { background: #EEF3FA; }
+.no-results { padding: 40px; text-align: center; color: var(--gray-400); font-size: 13px; }
+
+/* ══════ BADGES ══════ */
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-gray { background: var(--gray-200); color: var(--gray-600); }
+.badge-navy { background: #E8EEF8; color: var(--navy); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ══════ STATS ROW ══════ */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px; }
+.stat-label { font-size: 11px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.stat-value { font-size: 28px; font-weight: 700; color: var(--gray-900); line-height: 1; }
+.stat-sub { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+.stat-accent { border-top: 3px solid var(--navy); }
+.stat-accent-gold { border-top: 3px solid var(--gold); }
+.stat-accent-red { border-top: 3px solid var(--red); }
+.stat-accent-green { border-top: 3px solid var(--green); }
+
+/* ══════ ANNOTATIONS ══════ */
+.annotation-wrap { position: relative; display: inline-block; }
+.annotation-num {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px; height: 18px;
+  background: var(--annotation);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  font-family: 'DM Mono', monospace;
+}
+.annotation-panel { background: var(--annotation-bg); border: 1px solid var(--annotation-border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+.annotation-panel-title { font-size: 11px; font-weight: 700; color: var(--annotation); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.annotation-item { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+.annotation-item:last-child { margin-bottom: 0; }
+.ann-num { flex-shrink: 0; width: 18px; height: 18px; background: var(--annotation); color: white; font-size: 10px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; margin-top: 1px; }
+.ann-text { font-size: 12px; color: var(--gray-700); line-height: 1.5; }
+.ann-text strong { color: var(--gray-900); }
+
+/* ══════ ALERT BANNERS ══════ */
+.alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 14px; }
+.alert-red { background: var(--red-light); border: 1px solid #FECACA; color: var(--red); }
+.alert-amber { background: var(--amber-light); border: 1px solid #FDE68A; color: var(--amber); }
+.alert-blue { background: var(--blue-light); border: 1px solid #BFDBFE; color: var(--blue); }
+.alert-green { background: var(--green-light); border: 1px solid #BBF7D0; color: var(--green); }
+.alert-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.alert-content { flex: 1; }
+.alert-title { font-weight: 700; margin-bottom: 2px; }
+.alert-body { font-size: 12px; opacity: .85; }
+
+/* ══════ MODAL OVERLAY ══════ */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 500; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: 10px; width: 560px; max-width: 95vw; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+.modal-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+.modal-close { cursor: pointer; font-size: 20px; color: var(--gray-400); line-height: 1; border: none; background: none; }
+.modal-body { padding: 20px; }
+.modal-footer { padding: 14px 20px; border-top: 1px solid var(--gray-200); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ══════ CONFIRM DIALOG ══════ */
+.confirm-dialog { width: 400px; }
+.confirm-icon { width: 48px; height: 48px; background: var(--red-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 14px; }
+
+/* ══════ TOAST ══════ */
+.toast-container { position: fixed; top: 70px; right: 20px; z-index: 600; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--gray-900); color: white; padding: 12px 16px; border-radius: 8px; font-size: 13px; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-lg); animation: slideIn .25s ease; min-width: 260px; }
+.toast-success { background: var(--green); }
+.toast-error { background: var(--red); }
+.toast-info { background: var(--navy); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ══════ SCHEDULE GRID ══════ */
+.schedule-grid { display: grid; grid-template-columns: 60px repeat(5, 1fr); gap: 0; border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; background: white; }
+.sg-header { background: var(--gray-50); padding: 8px; text-align: center; font-size: 11px; font-weight: 700; color: var(--gray-500); border-bottom: 1.5px solid var(--gray-200); text-transform: uppercase; letter-spacing: .5px; }
+.sg-time { padding: 0 8px; height: 50px; display: flex; align-items: flex-start; padding-top: 4px; font-size: 10px; font-family: 'DM Mono', monospace; color: var(--gray-400); border-bottom: 1px solid var(--gray-100); border-right: 1px solid var(--gray-200); background: var(--gray-50); }
+.sg-cell { height: 50px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid var(--gray-100); position: relative; }
+.sg-cell:last-child { border-right: none; }
+.sg-course-block { position: absolute; left: 2px; right: 2px; border-radius: 4px; padding: 4px 6px; font-size: 10px; font-weight: 600; cursor: pointer; overflow: hidden; z-index: 2; }
+.sg-block-navy { background: #002A5C; color: white; }
+.sg-block-blue { background: #1D4ED8; color: white; }
+.sg-block-green { background: #15803D; color: white; }
+.sg-block-amber { background: #B45309; color: white; }
+
+/* ══════ PAGINATION ══════ */
+.pagination { display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 14px; }
+.page-btn { min-width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--gray-200); border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer; background: white; color: var(--gray-600); transition: all .15s; }
+.page-btn:hover { border-color: var(--navy); color: var(--navy); }
+.page-btn.active { background: var(--navy); border-color: var(--navy); color: white; }
+.page-btn.disabled { opacity: .4; cursor: not-allowed; }
+
+/* ══════ TABS ══════ */
+.tab-bar { display: flex; border-bottom: 1.5px solid var(--gray-200); margin-bottom: 16px; gap: 0; }
+.tab-item { padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--gray-500); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1.5px; transition: all .15s; }
+.tab-item:hover { color: var(--gray-700); }
+.tab-item.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* ══════ TOGGLE SWITCH ══════ */
+.toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.toggle-track { width: 34px; height: 18px; background: var(--gray-300); border-radius: 9px; position: relative; transition: background .15s; }
+.toggle-track.on { background: var(--green); }
+.toggle-thumb { width: 14px; height: 14px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: left .15s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.toggle-track.on .toggle-thumb { left: 18px; }
+
+/* ══════ PROGRESS BAR ══════ */
+.progress-bar { height: 6px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width .3s; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .sidebar { width: 60px; }
+  .sidebar-item span:not(.sidebar-icon) { display: none; }
+}
+
+/* ══════ SCREEN-SPECIFIC EXTRAS ══════ */
+.course-card { border: 1.5px solid var(--gray-200); border-radius: var(--radius); padding: 14px; background: white; transition: border-color .15s, box-shadow .15s; cursor: pointer; }
+.course-card:hover { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(0,42,92,.06); }
+.course-card.enrolled-state { border-color: var(--green); }
+.course-card-grid { display: grid; gap: 12px; }
+
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: var(--gray-100); color: var(--gray-600); }
+
+/* waitlist position indicator */
+.wl-position { display: flex; align-items: center; gap: 10px; }
+.wl-pos-number { width: 36px; height: 36px; border-radius: 50%; background: var(--amber-light); border: 2px solid var(--amber); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: var(--amber); font-family: 'DM Mono', monospace; }
+.wl-progress-wrap { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODALS -->
+<!-- Add Course Modal -->
+<div class="modal-overlay" id="addCourseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Add New Course Section</div>
+      <button class="modal-close" onclick="closeModal('addCourseModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">📋 Acceptance Criteria</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>CourseID</strong> must follow pattern DEPT-NNNN-SECTION (e.g., CS-1301-A). Validated via regex on submit.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Capacity</strong> must be integer 1–500. Enrolled defaults to 0 on creation.</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text"><strong>Time conflict</strong> check runs against existing sections in same room before saving.</div></div>
+        <div class="annotation-item"><div class="ann-num">4</div><div class="ann-text">All fields marked <sup style="color:red">*</sup> are required. Form blocks submission if empty.</div></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Course ID <sup>*</sup></label>
+          <input class="form-input" placeholder="e.g. CS-4400-A" id="newCourseID">
+          <span class="form-hint">Format: DEPT-NNNN-SECTION</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Department <sup>*</sup></label>
+          <select class="form-select">
+            <option>CS</option><option>MATH</option><option>BIOL</option><option>ENGL</option><option>HIST</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Course Title <sup>*</sup></label>
+          <input class="form-input" placeholder="e.g. Database Systems">
+        </div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="form-group">
+          <label class="form-label">Instructor <sup>*</sup></label>
+          <input class="form-input" placeholder="Dr. Last Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Credits <sup>*</sup></label>
+          <select class="form-select"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Capacity <sup>*</sup></label>
+          <input class="form-input" type="number" placeholder="30" min="1" max="500">
+          <span class="form-hint">Max 500 seats</span>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Meeting Days <sup>*</sup></label>
+          <select class="form-select"><option>MWF</option><option>TTH</option><option>MW</option><option>ONLINE</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Building / Room <sup>*</sup></label>
+          <input class="form-input" placeholder="e.g. CoC 101">
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Start Time <sup>*</sup></label>
+          <input class="form-input" type="time" value="09:00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Time <sup>*</sup></label>
+          <input class="form-input" type="time" value="09:50">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Prerequisites</label>
+          <input class="form-input" placeholder="e.g. CS 1301 or None">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input" rows="3" placeholder="Brief course description…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('addCourseModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitAddCourse()">💾 Save Course Section</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal confirm-dialog">
+    <div class="modal-body" style="text-align:center;padding:28px 24px;">
+      <div class="confirm-icon">🗑️</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:8px;">Drop This Course?</div>
+      <div style="font-size:13px;color:var(--gray-500);margin-bottom:18px;">You are about to drop <strong id="deleteCourseLabel">CS-3510-A — Algorithms</strong>.<br>This action will update your credit count and may affect financial aid.</div>
+      <div class="alert alert-amber">
+        <span class="alert-icon">⚠️</span>
+        <div><div class="alert-title">Credit Warning</div><div class="alert-body">Dropping this course will reduce your credits to 9, below full-time status (12 credits).</div></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:center;gap:12px;">
+      <button class="btn btn-secondary" onclick="closeModal('deleteModal')">Keep Course</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Yes, Drop Course</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Course Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Edit Course — CS-3510-A</div>
+      <button class="modal-close" onclick="closeModal('editModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">📋 Edit Rules</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>CourseID is read-only</strong> once created. Changes require admin override.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Capacity</strong> cannot be reduced below current enrolled count.</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text">All changes are logged in the <strong>Audit Log</strong> with timestamp and user ID.</div></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Course ID (read-only)</label>
+          <input class="form-input" value="CS-3510-A" disabled style="background:var(--gray-100);color:var(--gray-400);">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select"><option selected>Open</option><option>Closed</option><option>Waitlisted</option><option>Cancelled</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Course Title</label>
+          <input class="form-input" value="Design & Analysis of Algorithms">
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Instructor</label>
+          <input class="form-input" value="Dr. Rivera">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Capacity</label>
+          <input class="form-input" type="number" value="35">
+          <span class="form-hint">Currently enrolled: 35 students</span>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label class="form-label">Start Time</label><input class="form-input" type="time" value="13:00"></div>
+        <div class="form-group"><label class="form-label">End Time</label><input class="form-input" type="time" value="13:50"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-mark">GSU</div>
+    <div>
+      <div class="brand-text">PantherConnect</div>
+      <div class="brand-sub">Registration System</div>
+    </div>
+  </div>
+  <div class="topbar-nav">
+    <div class="tnav-item active" onclick="showScreen('dashboard')">📊 Dashboard</div>
+    <div class="tnav-item" onclick="showScreen('catalog')">📚 Course Catalog</div>
+    <div class="tnav-item" onclick="showScreen('enrollment')">📋 My Enrollment</div>
+    <div class="tnav-item" onclick="showScreen('waitlist')">⏳ Waitlist</div>
+    <div class="tnav-item" onclick="showScreen('auditlog')">📁 Audit Log</div>
+  </div>
+  <div class="topbar-right">
+    <div class="user-pill">
+      <div class="user-avatar">MG</div>
+      <div class="user-name">Maria Garcia</div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigation</div>
+      <div class="sidebar-item active" onclick="showScreen('dashboard')"><span class="sidebar-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-item" onclick="showScreen('catalog')"><span class="sidebar-icon">📚</span><span>Course Catalog</span></div>
+      <div class="sidebar-item" onclick="showScreen('enrollment')"><span class="sidebar-icon">📋</span><span>My Enrollment</span></div>
+      <div class="sidebar-item" onclick="showScreen('waitlist')"><span class="sidebar-icon">⏳</span><span>Waitlist</span><span class="sidebar-badge amber">2</span></div>
+      <div class="sidebar-item" onclick="showScreen('auditlog')"><span class="sidebar-icon">📁</span><span>Audit Log</span></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tools</div>
+      <div class="sidebar-item"><span class="sidebar-icon">📅</span><span>Schedule Planner</span></div>
+      <div class="sidebar-item"><span class="sidebar-icon">📤</span><span>Export Records</span></div>
+      <div class="sidebar-item"><span class="sidebar-icon">🛡️</span><span>Holds</span><span class="sidebar-badge">1</span></div>
+    </div>
+    <div class="status-bar">
+      <div class="status-item"><span>Credits</span><span class="status-val">12 / 18</span></div>
+      <div class="progress-bar" style="margin-bottom:6px;"><div class="progress-fill" style="width:66.7%;background:var(--navy);"></div></div>
+      <div class="status-item"><span>Standing</span><span class="status-val">Junior</span></div>
+      <div class="status-item"><span>GPA</span><span class="status-val">3.45</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- SCREEN 1: DASHBOARD                        -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="screen-section active" id="screen-dashboard">
+      <div class="breadcrumb">🏠 Home</div>
+      <div class="page-header">
+        <div class="page-title-row">
+          <div>
+            <div class="page-title">Registration Dashboard</div>
+            <div class="page-subtitle">Spring 2026 — Registration Window Open: Feb 26, 8:00 AM</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📤 Export Summary</button>
+            <button class="btn btn-primary btn-sm" onclick="showScreen('catalog')">➕ Search & Add Courses</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annotation panel for Dashboard -->
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">🔷 Wireframe Annotations — Dashboard (Screen 1 of 5)</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>Stats Row:</strong> Auto-calculated from Enrollments table. Credits This Term = sum of enrolled course credits. Max 18 credits enforced system-wide; overload requests require advisor approval.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Hold Banner:</strong> Displays if student has any active hold (Financial, Academic, Library). Enrollment blocked until hold resolved. Hold type, amount, and contact displayed.</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text"><strong>At-Risk Indicator:</strong> Triggered when At-Risk = "Yes" in Students table. Links to advisor email auto-prefilled.</div></div>
+        <div class="annotation-item"><div class="ann-num">4</div><div class="ann-text"><strong>Export Button:</strong> Generates CSV/PDF of current enrollment snapshot. File named: studentID_semester_enrollment.csv.</div></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card stat-accent">
+          <div class="stat-label">Credits Enrolled</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sub">Max allowed: 18 · Full-time: ≥12 ✅</div>
+        </div>
+        <div class="stat-card stat-accent-gold">
+          <div class="stat-label">Courses Enrolled</div>
+          <div class="stat-value">4</div>
+          <div class="stat-sub">0 waitlisted · 0 pending</div>
+        </div>
+        <div class="stat-card stat-accent-green">
+          <div class="stat-label">Credits Completed</div>
+          <div class="stat-value">72</div>
+          <div class="stat-sub">Junior standing · GPA: 3.45</div>
+        </div>
+        <div class="stat-card stat-accent-red">
+          <div class="stat-label">Waitlist Positions</div>
+          <div class="stat-value">2</div>
+          <div class="stat-sub">CS-3510-A (#3) · CS-4400-A (#7)</div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="alert alert-amber">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-content">
+          <div class="alert-title">Waitlist Offer Pending — Act Before Deadline</div>
+          <div class="alert-body">You have been offered a seat in <strong>CS-3510-A — Design & Analysis of Algorithms</strong>. Accept or decline by <strong>Feb 27, 7:02 AM</strong> or the seat will be offered to the next student.</div>
+        </div>
+        <button class="btn btn-primary btn-sm">Accept Seat</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+        <!-- Current Schedule Preview -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 Current Schedule — Spring 2026</div>
+            <button class="btn btn-secondary btn-sm" onclick="showScreen('enrollment')">View Full Enrollment →</button>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <!-- Schedule Grid Preview -->
+            <div class="schedule-grid">
+              <div class="sg-header"></div>
+              <div class="sg-header">Mon</div><div class="sg-header">Tue</div>
+              <div class="sg-header">Wed</div><div class="sg-header">Thu</div>
+              <div class="sg-header">Fri</div>
+              <!-- 9 AM -->
+              <div class="sg-time">9 AM</div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-navy" style="top:2px;height:46px;">CS-1301<br><span style="font-weight:400;font-size:9px;">Intro Computing</span></div></div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-navy" style="top:2px;height:46px;">CS-1301<br><span style="font-weight:400;font-size:9px;">Intro Computing</span></div></div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-navy" style="top:2px;height:46px;">CS-1301<br><span style="font-weight:400;font-size:9px;">Intro Computing</span></div></div>
+              <!-- 10 AM -->
+              <div class="sg-time">10 AM</div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-green" style="top:2px;height:46px;">MATH-2550<br><span style="font-weight:400;font-size:9px;">Multivariable Calc</span></div></div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-green" style="top:2px;height:46px;">MATH-2550<br><span style="font-weight:400;font-size:9px;">Multivariable Calc</span></div></div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-green" style="top:2px;height:46px;">MATH-2550<br><span style="font-weight:400;font-size:9px;">Multivariable Calc</span></div></div>
+              <!-- 11 AM -->
+              <div class="sg-time">11 AM</div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-amber" style="top:2px;height:70px;">ENGL-1101<br><span style="font-weight:400;font-size:9px;">English Comp</span></div></div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-amber" style="top:2px;height:70px;">ENGL-1101<br><span style="font-weight:400;font-size:9px;">English Comp</span></div></div>
+              <div class="sg-cell"></div>
+              <!-- 2 PM -->
+              <div class="sg-time">2 PM</div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-blue" style="top:2px;height:70px;">CS-2340-B<br><span style="font-weight:400;font-size:9px;">Objects & Design</span></div></div>
+              <div class="sg-cell"></div>
+              <div class="sg-cell"><div class="sg-course-block sg-block-blue" style="top:2px;height:70px;">CS-2340-B<br><span style="font-weight:400;font-size:9px;">Objects & Design</span></div></div>
+              <div class="sg-cell"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Status -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">🎓 Student Info</div></div>
+            <div class="card-body" style="font-size:13px;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500)">Student ID</span><span style="font-family:'DM Mono',monospace;font-size:12px;">900-11-2341</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500)">Major</span><span style="font-weight:600">Computer Science</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500)">College</span><span>Computing</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500)">Advisor</span><span>Dr. Williams</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500)">Financial Aid</span><span class="badge badge-green">✓ Active</span></div>
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500)">Holds</span><span class="badge badge-green">None</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">⚡ Quick Actions</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-primary" onclick="showScreen('catalog')" style="width:100%;justify-content:center;">🔍 Search Courses</button>
+              <button class="btn btn-secondary" onclick="exportCSV()" style="width:100%;justify-content:center;">📤 Export My Schedule</button>
+              <button class="btn btn-secondary" style="width:100%;justify-content:center;">📧 Email Advisor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- SCREEN 2: COURSE CATALOG                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="screen-section" id="screen-catalog">
+      <div class="breadcrumb">🏠 Home › <span>Course Catalog</span></div>
+      <div class="page-header">
+        <div class="page-title-row">
+          <div>
+            <div class="page-title">📚 Course Catalog</div>
+            <div class="page-subtitle">Spring 2026 · Browse, filter, and enroll in course sections</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📤 Export Results</button>
+            <button class="btn btn-primary btn-sm" onclick="openModal('addCourseModal')">➕ Add Course Section</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">🔷 Wireframe Annotations — Course Catalog (Screen 2 of 5)</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>Search:</strong> Real-time filtering across CourseID, Title, Instructor, Description. Min 2 chars to trigger. Case-insensitive.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Dept / Status filters:</strong> Multi-select dropdowns. "Available Only" hides full/closed sections. Filters stack (AND logic).</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text"><strong>Sort:</strong> Click any column header to sort ASC/DESC. Active sort shown with arrow icon. Default: CourseID ASC.</div></div>
+        <div class="annotation-item"><div class="ann-num">4</div><div class="ann-text"><strong>Enroll button:</strong> Disabled if: (a) student already enrolled, (b) time conflict detected, (c) prerequisites not met, (d) credit limit would be exceeded.</div></div>
+        <div class="annotation-item"><div class="ann-num">5</div><div class="ann-text"><strong>Export:</strong> Downloads filtered result set as CSV. File: coursecatalog_[date].csv. Includes all visible columns.</div></div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-body" style="padding:14px 16px;">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input class="search-input" placeholder="Search courses, instructors, descriptions…" id="catalogSearch" oninput="filterCatalog()">
+            </div>
+            <select class="filter-select" id="deptFilter" onchange="filterCatalog()">
+              <option value="">All Departments</option>
+              <option>CS</option><option>MATH</option><option>BIOL</option><option>ENGL</option><option>HIST</option>
+            </select>
+            <select class="filter-select" id="statusFilter" onchange="filterCatalog()">
+              <option value="">All Statuses</option>
+              <option>Open</option><option>Waitlisted</option><option>Closed</option>
+            </select>
+            <select class="filter-select" id="daysFilter" onchange="filterCatalog()">
+              <option value="">All Days</option>
+              <option>MWF</option><option>TTH</option><option>MW</option>
+            </select>
+            <span class="results-count" id="catalogCount">Showing 8 of 8 sections</span>
+            <button class="btn btn-secondary btn-sm" onclick="clearFilters()">✕ Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="table-wrap">
+          <table id="catalogTable">
+            <thead>
+              <tr>
+                <th class="sortable sorted" onclick="sortTable('catalog','courseID')">Course ID <span class="sort-icon">↑</span></th>
+                <th class="sortable" onclick="sortTable('catalog','title')">Title <span class="sort-icon">↕</span></th>
+                <th class="sortable" onclick="sortTable('catalog','instructor')">Instructor <span class="sort-icon">↕</span></th>
+                <th>Days / Time</th>
+                <th class="sortable" onclick="sortTable('catalog','credits')">Cr <span class="sort-icon">↕</span></th>
+                <th class="sortable" onclick="sortTable('catalog','seats')">Seats <span class="sort-icon">↕</span></th>
+                <th>Status</th>
+                <th>Prerequisites</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="catalogBody"></tbody>
+          </table>
+        </div>
+        <div style="padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--gray-200);">
+          <span style="font-size:12px;color:var(--gray-500);">Showing 1–8 of 8 sections</span>
+          <div class="pagination">
+            <div class="page-btn disabled">‹</div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- SCREEN 3: MY ENROLLMENT                    -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="screen-section" id="screen-enrollment">
+      <div class="breadcrumb">🏠 Home › <span>My Enrollment</span></div>
+      <div class="page-header">
+        <div class="page-title-row">
+          <div>
+            <div class="page-title">📋 My Enrollment</div>
+            <div class="page-subtitle">Manage your registered courses for Spring 2026</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📤 Export Schedule</button>
+            <button class="btn btn-primary btn-sm" onclick="showScreen('catalog')">➕ Add Course</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">🔷 Wireframe Annotations — My Enrollment (Screen 3 of 5)</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>Drop Course:</strong> Shows confirmation modal with credit impact and financial aid warning before executing. Irreversible after deadline.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Grade Mode:</strong> Editable per-row (Letter Grade / S/U). Changes locked after add/drop deadline (Jan 15). Tooltip shows deadline date.</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text"><strong>Financial Aid Impact label:</strong> Yellow badge if enrolling/dropping would change aid eligibility. Calculated from Credits This Term vs minimum full-time (12 credits).</div></div>
+        <div class="annotation-item"><div class="ann-num">4</div><div class="ann-text"><strong>Time Conflict column:</strong> "None" = no conflict. If conflict exists, shows conflicting CourseID in red. System blocks dual enrollment in conflicting sections.</div></div>
+        <div class="annotation-item"><div class="ann-num">5</div><div class="ann-text"><strong>Export:</strong> Downloads as CSV or PDF. PDF renders as official GSU enrollment verification letter with letterhead.</div></div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="alert alert-green">
+        <span class="alert-icon">✅</span>
+        <div class="alert-content">
+          <div class="alert-title">Full-Time Status Confirmed</div>
+          <div class="alert-body">12 credits enrolled. Financial aid eligibility maintained. Add/drop deadline: <strong>Jan 15, 2026</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Enrolled Courses — Spring 2026</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-navy">4 Courses</span>
+            <span class="badge badge-green">12 Credits</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Enrollment ID</th>
+                <th>Course</th>
+                <th>Instructor</th>
+                <th>Days / Time</th>
+                <th>Credits</th>
+                <th>Grade Mode</th>
+                <th>Conflict</th>
+                <th>Aid Impact</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gray-400);">ENR-0001</td>
+                <td><div style="font-weight:600;">CS-2340-B</div><div style="font-size:11px;color:var(--gray-500);">Objects & Design</div></td>
+                <td>Dr. Kim</td>
+                <td><span class="chip">TTH</span> 2:00–3:15 PM · CoC 101</td>
+                <td style="font-weight:700;text-align:center;">3</td>
+                <td>
+                  <select class="form-select" style="padding:4px 8px;font-size:12px;width:120px;">
+                    <option selected>Letter Grade</option><option>S/U</option><option>Audit</option>
+                  </select>
+                </td>
+                <td><span class="badge badge-green">None</span></td>
+                <td><span class="badge badge-green">No Impact</span></td>
+                <td style="text-align:center;">
+                  <button class="btn btn-danger btn-sm" onclick="openDeleteModal('CS-2340-B — Objects & Design')">Drop</button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gray-400);">ENR-0002</td>
+                <td><div style="font-weight:600;">MATH-2550-A</div><div style="font-size:11px;color:var(--gray-500);">Intro Multivariable Calculus</div></td>
+                <td>Dr. Brown</td>
+                <td><span class="chip">MWF</span> 11:00–11:50 AM · Skiles 255</td>
+                <td style="font-weight:700;text-align:center;">2</td>
+                <td>
+                  <select class="form-select" style="padding:4px 8px;font-size:12px;width:120px;">
+                    <option selected>Letter Grade</option><option>S/U</option>
+                  </select>
+                </td>
+                <td><span class="badge badge-green">None</span></td>
+                <td><span class="badge badge-green">No Impact</span></td>
+                <td style="text-align:center;"><button class="btn btn-danger btn-sm" onclick="openDeleteModal('MATH-2550-A — Multivariable Calc')">Drop</button></td>
+              </tr>
+              <tr>
+                <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gray-400);">ENR-0003</td>
+                <td><div style="font-weight:600;">ENGL-1101-C</div><div style="font-size:11px;color:var(--gray-500);">English Composition I</div></td>
+                <td>Dr. Osei</td>
+                <td><span class="chip">TTH</span> 11:00 AM–12:15 PM · Sparks 301</td>
+                <td style="font-weight:700;text-align:center;">3</td>
+                <td>
+                  <select class="form-select" style="padding:4px 8px;font-size:12px;width:120px;">
+                    <option selected>Letter Grade</option><option>S/U</option>
+                  </select>
+                </td>
+                <td><span class="badge badge-green">None</span></td>
+                <td><span class="badge badge-green">No Impact</span></td>
+                <td style="text-align:center;"><button class="btn btn-danger btn-sm" onclick="openDeleteModal('ENGL-1101-C — English Comp')">Drop</button></td>
+              </tr>
+              <tr>
+                <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gray-400);">ENR-0004</td>
+                <td><div style="font-weight:600;">CS-1301-A</div><div style="font-size:11px;color:var(--gray-500);">Intro to Computing</div></td>
+                <td>Dr. Angela Lee</td>
+                <td><span class="chip">MWF</span> 9:00–9:50 AM · CLS 112</td>
+                <td style="font-weight:700;text-align:center;">4</td>
+                <td>
+                  <select class="form-select" style="padding:4px 8px;font-size:12px;width:120px;">
+                    <option selected>Letter Grade</option><option>S/U</option>
+                  </select>
+                </td>
+                <td><span class="badge badge-green">None</span></td>
+                <td><span class="badge badge-green">No Impact</span></td>
+                <td style="text-align:center;"><button class="btn btn-danger btn-sm" onclick="openDeleteModal('CS-1301-A — Intro Computing')">Drop</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:12px 16px;background:var(--gray-50);border-top:1px solid var(--gray-200);display:flex;justify-content:flex-end;gap:16px;font-size:13px;">
+          <span style="color:var(--gray-500);">Total Credits:</span>
+          <span style="font-weight:700;color:var(--navy);">12 / 18 max</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- SCREEN 4: WAITLIST                         -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="screen-section" id="screen-waitlist">
+      <div class="breadcrumb">🏠 Home › <span>Waitlist Queue</span></div>
+      <div class="page-header">
+        <div class="page-title-row">
+          <div>
+            <div class="page-title">⏳ Waitlist Queue</div>
+            <div class="page-subtitle">Monitor your waitlist positions and pending seat offers</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📤 Export Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">🔷 Wireframe Annotations — Waitlist (Screen 4 of 5)</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>Position number:</strong> Recalculates automatically when students above drop. F-1 visa students flagged for compliance monitoring per SEVIS requirements.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Hold Window Expires:</strong> 24-hour countdown from notification sent. After expiry, seat offered to next student. Timer displays in red when &lt;2 hrs remain.</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text"><strong>Accept/Decline Seat:</strong> Accept → auto-enrolls if credits permit and no time conflicts. Decline → removes from waitlist, cannot re-join same section same term.</div></div>
+        <div class="annotation-item"><div class="ann-num">4</div><div class="ann-text"><strong>Remove from Waitlist:</strong> Shows confirmation. Logs action in Audit Log with reason field (optional). Position not refundable.</div></div>
+        <div class="annotation-item"><div class="ann-num">5</div><div class="ann-text"><strong>Notification Method:</strong> Set in student profile. Default: Email + In-App. F-1 students also receive advisor notification for compliance.</div></div>
+      </div>
+
+      <!-- Pending Offer Alert -->
+      <div class="alert alert-amber">
+        <span class="alert-icon">🔔</span>
+        <div class="alert-content">
+          <div class="alert-title">Seat Offer — You have 2h 14m to respond</div>
+          <div class="alert-body"><strong>CS-3510-A</strong> — Design & Analysis of Algorithms has an open seat for you. Hold window expires <strong>Feb 27 at 7:02 AM</strong>.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-success btn-sm" onclick="showToast('✅ Enrolled in CS-3510-A successfully!', 'success')">Accept</button>
+          <button class="btn btn-secondary btn-sm" onclick="showToast('Seat declined. Position removed.', 'error')">Decline</button>
+        </div>
+      </div>
+
+      <!-- Waitlist Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">My Waitlist Positions</div>
+          <div class="filter-bar" style="margin:0;">
+            <input class="search-input" placeholder="Filter waitlist…" style="width:200px;" oninput="filterWaitlist(this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waitlist ID</th>
+                <th>Course</th>
+                <th>Position</th>
+                <th>Total Queue</th>
+                <th>Added</th>
+                <th>Hold Expires</th>
+                <th>Notified</th>
+                <th>F-1 Visa</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="waitlistBody">
+              <tr>
+                <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gray-400);">WL-001</td>
+                <td><div style="font-weight:600;">CS-3510-A</div><div style="font-size:11px;color:var(--gray-500);">Design & Analysis of Algorithms</div></td>
+                <td>
+                  <div class="wl-position">
+                    <div class="wl-pos-number">1</div>
+                    <div class="wl-progress-wrap">
+                      <div style="font-size:11px;color:var(--gray-500);">of 12</div>
+                      <div class="progress-bar" style="margin-top:3px;"><div class="progress-fill" style="width:8%;background:var(--amber);"></div></div>
+                    </div>
+                  </div>
+                </td>
+                <td style="text-align:center;">12</td>
+                <td style="font-size:12px;font-family:'DM Mono',monospace;">Feb 10, 07:02</td>
+                <td style="font-size:12px;"><span style="color:var(--red);font-weight:600;">⏱ Feb 27 07:02</span></td>
+                <td><span class="badge badge-green">Email + App</span></td>
+                <td><span class="badge badge-gray">No</span></td>
+                <td style="text-align:center;">
+                  <div style="display:flex;gap:6px;justify-content:center;">
+                    <button class="btn btn-success btn-sm" onclick="showToast('✅ Enrolled in CS-3510-A!', 'success')">Accept</button>
+                    <button class="btn btn-danger btn-sm" onclick="openDeleteModal('WL-001 — CS-3510-A')">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gray-400);">WL-002</td>
+                <td><div style="font-weight:600;">CS-4400-A</div><div style="font-size:11px;color:var(--gray-500);">Database Systems</div></td>
+                <td>
+                  <div class="wl-position">
+                    <div class="wl-pos-number" style="background:var(--blue-light);border-color:var(--blue);color:var(--blue);">7</div>
+                    <div class="wl-progress-wrap">
+                      <div style="font-size:11px;color:var(--gray-500);">of 15</div>
+                      <div class="progress-bar" style="margin-top:3px;"><div class="progress-fill" style="width:46%;background:var(--blue);"></div></div>
+                    </div>
+                  </div>
+                </td>
+                <td style="text-align:center;">15</td>
+                <td style="font-size:12px;font-family:'DM Mono',monospace;">Feb 12, 09:20</td>
+                <td style="font-size:12px;color:var(--gray-400);">—</td>
+                <td><span class="badge badge-gray">Pending</span></td>
+                <td><span class="badge badge-amber">Yes — F-1</span></td>
+                <td style="text-align:center;">
+                  <button class="btn btn-danger btn-sm" onclick="openDeleteModal('WL-002 — CS-4400-A')">Remove</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- SCREEN 5: AUDIT LOG                        -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="screen-section" id="screen-auditlog">
+      <div class="breadcrumb">🏠 Home › <span>Audit Log</span></div>
+      <div class="page-header">
+        <div class="page-title-row">
+          <div>
+            <div class="page-title">📁 Audit Log</div>
+            <div class="page-subtitle">System-wide record of all registration actions — read-only</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📤 Export Log (CSV)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation-panel">
+        <div class="annotation-panel-title">🔷 Wireframe Annotations — Audit Log (Screen 5 of 5)</div>
+        <div class="annotation-item"><div class="ann-num">1</div><div class="ann-text"><strong>Read-only table:</strong> No edit/delete controls. Log entries are immutable. Admin role required to view all users; students see only their own records.</div></div>
+        <div class="annotation-item"><div class="ann-num">2</div><div class="ann-text"><strong>Date range filter:</strong> Defaults to last 30 days. Max range: 1 year. Selecting range triggers re-fetch from backend with server-side filtering.</div></div>
+        <div class="annotation-item"><div class="ann-num">3</div><div class="ann-text"><strong>Action Type filter:</strong> LOGIN, ADD_COURSE, DROP_COURSE, WAITLIST_JOIN, WAITLIST_ACCEPT, OVERRIDE, EXPORT. Multi-select supported.</div></div>
+        <div class="annotation-item"><div class="ann-num">4</div><div class="ann-text"><strong>Export:</strong> Downloads all filtered rows as CSV. Fields: LogID, Timestamp, UserID, Role, Action, Details, IP, Status. Exported file is audit-grade and can be submitted for compliance review.</div></div>
+        <div class="annotation-item"><div class="ann-num">5</div><div class="ann-text"><strong>Status column:</strong> Success (green), Failure (red), Warning (amber). Failures log error codes. IP addresses masked for student-facing view; full IPs visible to admins only.</div></div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-body" style="padding:14px 16px;">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input class="search-input" placeholder="Search by CourseID, details, user…" id="auditSearch" oninput="filterAudit()">
+            </div>
+            <select class="filter-select" id="actionTypeFilter" onchange="filterAudit()">
+              <option value="">All Actions</option>
+              <option>LOGIN</option>
+              <option>ADD_COURSE</option>
+              <option>DROP_COURSE</option>
+              <option>WAITLIST_JOIN</option>
+              <option>WAITLIST_ACCEPT</option>
+              <option>EXPORT</option>
+            </select>
+            <select class="filter-select" id="auditStatusFilter" onchange="filterAudit()">
+              <option value="">All Statuses</option>
+              <option>Success</option>
+              <option>Failure</option>
+              <option>Warning</option>
+            </select>
+            <input type="date" class="filter-select" id="auditDateFrom" value="2026-02-01" onchange="filterAudit()" style="width:140px;">
+            <span style="font-size:12px;color:var(--gray-400);">to</span>
+            <input type="date" class="filter-select" id="auditDateTo" value="2026-02-27" onchange="filterAudit()" style="width:140px;">
+            <span class="results-count" id="auditCount">12 entries</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Log ID</th>
+                <th class="sortable">Timestamp <span class="sort-icon">↓</span></th>
+                <th>User ID</th>
+                <th>Role</th>
+                <th>Action</th>
+                <th>Course</th>
+                <th>Details</th>
+                <th>IP Address</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+        <div style="padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--gray-200);">
+          <span style="font-size:12px;color:var(--gray-500);">Read-only · All times in EST · IP masked per student privacy policy</span>
+          <div class="pagination">
+            <div class="page-btn disabled">‹</div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// DATA
+// ═══════════════════════════════════
+const catalogData = [
+  { courseID:'CS-1301-A', dept:'CS', title:'Intro to Computing', instructor:'Dr. Angela Lee', days:'MWF', time:'9:00–9:50 AM', credits:3, enrolled:28, capacity:30, seats:2, status:'Open', prereqs:'None' },
+  { courseID:'CS-1301-B', dept:'CS', title:'Intro to Computing', instructor:'Dr. Raj Patel', days:'TTH', time:'11:00 AM–12:15 PM', credits:3, enrolled:30, capacity:30, seats:0, status:'Waitlisted', prereqs:'None' },
+  { courseID:'CS-2340-A', dept:'CS', title:'Objects & Design', instructor:'Dr. Maria Torres', days:'MWF', time:'10:00–10:50 AM', credits:3, enrolled:25, capacity:25, seats:0, status:'Waitlisted', prereqs:'CS 1301' },
+  { courseID:'CS-2340-B', dept:'CS', title:'Objects & Design', instructor:'Dr. Kim', days:'TTH', time:'2:00–3:15 PM', credits:3, enrolled:22, capacity:25, seats:3, status:'Open', prereqs:'CS 1301' },
+  { courseID:'CS-3510-A', dept:'CS', title:'Design & Analysis of Algorithms', instructor:'Dr. Rivera', days:'MWF', time:'1:00–1:50 PM', credits:3, enrolled:35, capacity:35, seats:0, status:'Waitlisted', prereqs:'CS 2340' },
+  { courseID:'MATH-2550-A', dept:'MATH', title:'Intro to Multivariable Calculus', instructor:'Dr. Brown', days:'MWF', time:'11:00–11:50 AM', credits:2, enrolled:28, capacity:30, seats:2, status:'Open', prereqs:'MATH 1552' },
+  { courseID:'ENGL-1101-C', dept:'ENGL', title:'English Composition I', instructor:'Dr. Osei', days:'TTH', time:'11:00 AM–12:15 PM', credits:3, enrolled:20, capacity:25, seats:5, status:'Open', prereqs:'None' },
+  { courseID:'BIOL-2021-A', dept:'BIOL', title:'Principles of Biology I', instructor:'Dr. Nguyen', days:'TTH', time:'9:30–10:45 AM', credits:3, enrolled:45, capacity:50, seats:5, status:'Open', prereqs:'None' },
+];
+
+const auditData = [
+  { id:'LOG-001', ts:'2026-02-26 08:01:14', user:'900-11-2341', role:'Student', action:'LOGIN', course:'—', details:'Successful SSO login', ip:'143.215.x.x', status:'Success' },
+  { id:'LOG-002', ts:'2026-02-26 08:02:33', user:'900-11-2341', role:'Student', action:'ADD_COURSE', course:'CS-2340-B', details:'Enrolled in CS-2340-B', ip:'143.215.x.x', status:'Success' },
+  { id:'LOG-003', ts:'2026-02-26 08:04:11', user:'900-11-2341', role:'Student', action:'ADD_COURSE', course:'CS-3510-A', details:'Joined waitlist — position 3', ip:'143.215.x.x', status:'Success' },
+  { id:'LOG-004', ts:'2026-02-26 08:05:02', user:'900-11-2341', role:'Student', action:'ADD_COURSE', course:'MATH-2550-A', details:'Enrolled in MATH-2550-A', ip:'143.215.x.x', status:'Success' },
+  { id:'LOG-005', ts:'2026-02-26 08:07:44', user:'900-11-2341', role:'Student', action:'ADD_COURSE', course:'CS-4400-A', details:'Joined waitlist — position 7', ip:'143.215.x.x', status:'Success' },
+  { id:'LOG-006', ts:'2026-02-26 09:15:00', user:'900-11-2341', role:'Student', action:'EXPORT', course:'—', details:'Exported enrollment schedule PDF', ip:'143.215.x.x', status:'Success' },
+  { id:'LOG-007', ts:'2026-02-26 11:30:22', user:'A-7001', role:'Admin', action:'LOGIN', course:'—', details:'Admin login via SSO', ip:'192.168.x.x', status:'Success' },
+  { id:'LOG-008', ts:'2026-02-26 11:35:10', user:'A-7001', role:'Admin', action:'ADD_COURSE', course:'CS-4800-A', details:'Created new course section CS-4800-A', ip:'192.168.x.x', status:'Success' },
+  { id:'LOG-009', ts:'2026-02-27 07:02:00', user:'SYS', role:'System', action:'WAITLIST_ACCEPT', course:'CS-3510-A', details:'Seat offered to 900-11-2341, hold window 24h', ip:'—', status:'Warning' },
+  { id:'LOG-010', ts:'2026-02-27 07:45:30', user:'900-22-3452', role:'Student', action:'LOGIN', course:'—', details:'Login blocked — Financial Hold', ip:'98.110.x.x', status:'Failure' },
+  { id:'LOG-011', ts:'2026-02-27 08:00:00', user:'A-7001', role:'Admin', action:'DROP_COURSE', course:'CS-1301-B', details:'Admin override — removed CS-1301-B section', ip:'192.168.x.x', status:'Success' },
+  { id:'LOG-012', ts:'2026-02-27 09:12:00', user:'900-88-9018', role:'Student', action:'WAITLIST_ACCEPT', course:'CS-3510-A', details:'Student accepted waitlisted seat', ip:'74.23.x.x', status:'Success' },
+];
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let currentScreen = 'dashboard';
+let catalogSortField = 'courseID';
+let catalogSortDir = 1;
+
+// ═══════════════════════════════════
+// NAV
+// ═══════════════════════════════════
+function showScreen(name) {
+  document.querySelectorAll('.screen-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  currentScreen = name;
+
+  // Update nav tabs
+  document.querySelectorAll('.tnav-item').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(t => t.classList.remove('active'));
+
+  const labels = { dashboard:0, catalog:1, enrollment:2, waitlist:3, auditlog:4 };
+  const idx = labels[name];
+  document.querySelectorAll('.tnav-item')[idx]?.classList.add('active');
+  document.querySelectorAll('.sidebar-item')[idx]?.classList.add('active');
+
+  if (name === 'catalog') renderCatalog();
+  if (name === 'auditlog') renderAudit();
+}
+
+// ═══════════════════════════════════
+// CATALOG RENDER
+// ═══════════════════════════════════
+function renderCatalog() {
+  const search = (document.getElementById('catalogSearch')?.value || '').toLowerCase();
+  const dept = document.getElementById('deptFilter')?.value || '';
+  const status = document.getElementById('statusFilter')?.value || '';
+  const days = document.getElementById('daysFilter')?.value || '';
+
+  let data = [...catalogData];
+  if (search) data = data.filter(r => (r.courseID+r.title+r.instructor).toLowerCase().includes(search));
+  if (dept) data = data.filter(r => r.dept === dept);
+  if (status) data = data.filter(r => r.status === status);
+  if (days) data = data.filter(r => r.days === days);
+
+  data.sort((a, b) => {
+    const av = a[catalogSortField] ?? '';
+    const bv = b[catalogSortField] ?? '';
+    return (av < bv ? -1 : av > bv ? 1 : 0) * catalogSortDir;
+  });
+
+  document.getElementById('catalogCount').textContent = `Showing ${data.length} of ${catalogData.length} sections`;
+
+  const tbody = document.getElementById('catalogBody');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="9"><div class="no-results">No courses match your filters. <a href="#" onclick="clearFilters()">Clear filters</a></div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = data.map(r => {
+    const statusBadge = r.status === 'Open' ? 'badge-green' : r.status === 'Waitlisted' ? 'badge-amber' : 'badge-red';
+    const seatText = r.status === 'Open' ? `${r.seats} open` : r.status === 'Waitlisted' ? `WL: ${r.enrolled - r.capacity + (r.enrolled - r.capacity < 0 ? 0 : 0)}+` : 'Full';
+    const actionBtn = r.status === 'Open'
+      ? `<button class="btn btn-primary btn-sm" onclick="enrollCourse('${r.courseID}')">Enroll</button>`
+      : r.status === 'Waitlisted'
+      ? `<button class="btn btn-secondary btn-sm" onclick="joinWaitlist('${r.courseID}')">Join Waitlist</button>`
+      : `<button class="btn btn-secondary btn-sm" disabled style="opacity:.4;cursor:not-allowed;">Closed</button>`;
+    return `<tr>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;font-weight:600;color:var(--navy);">${r.courseID}</td>
+      <td><div style="font-weight:600;">${r.title}</div></td>
+      <td>${r.instructor}</td>
+      <td><span class="chip">${r.days}</span> <span style="font-size:12px;color:var(--gray-500);">${r.time}</span></td>
+      <td style="text-align:center;font-weight:700;">${r.credits}</td>
+      <td style="text-align:center;">
+        <div style="font-size:12px;font-weight:600;">${r.enrolled}/${r.capacity}</div>
+        <div style="font-size:10px;color:var(--gray-400);">${r.seats} avail</div>
+      </td>
+      <td><span class="badge ${statusBadge}"><span class="badge-dot"></span>${r.status}</span></td>
+      <td style="font-size:12px;color:var(--gray-500);">${r.prereqs}</td>
+      <td style="text-align:center;">${actionBtn}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterCatalog() { renderCatalog(); }
+function clearFilters() {
+  document.getElementById('catalogSearch').value = '';
+  document.getElementById('deptFilter').value = '';
+  document.getElementById('statusFilter').value = '';
+  document.getElementById('daysFilter').value = '';
+  renderCatalog();
+}
+
+function sortTable(table, field) {
+  if (table === 'catalog') {
+    if (catalogSortField === field) catalogSortDir *= -1;
+    else { catalogSortField = field; catalogSortDir = 1; }
+    renderCatalog();
+  }
+}
+
+function enrollCourse(id) {
+  showToast(`✅ Enrolled in ${id} successfully!`, 'success');
+}
+function joinWaitlist(id) {
+  showToast(`⏳ Added to waitlist for ${id}. Position assigned.`, 'info');
+}
+
+// ═══════════════════════════════════
+// AUDIT LOG RENDER
+// ═══════════════════════════════════
+function renderAudit() {
+  const search = (document.getElementById('auditSearch')?.value || '').toLowerCase();
+  const action = document.getElementById('actionTypeFilter')?.value || '';
+  const status = document.getElementById('auditStatusFilter')?.value || '';
+
+  let data = [...auditData];
+  if (search) data = data.filter(r => (r.id+r.user+r.course+r.details).toLowerCase().includes(search));
+  if (action) data = data.filter(r => r.action === action);
+  if (status) data = data.filter(r => r.status === status);
+
+  document.getElementById('auditCount').textContent = `${data.length} entries`;
+
+  const tbody = document.getElementById('auditBody');
+  const actionColors = { LOGIN:'badge-blue', ADD_COURSE:'badge-green', DROP_COURSE:'badge-red', WAITLIST_JOIN:'badge-amber', WAITLIST_ACCEPT:'badge-green', EXPORT:'badge-gray', OVERRIDE:'badge-navy' };
+  const statusColors = { Success:'badge-green', Failure:'badge-red', Warning:'badge-amber' };
+
+  tbody.innerHTML = data.map(r => `<tr>
+    <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gray-400);">${r.id}</td>
+    <td style="font-family:'DM Mono',monospace;font-size:11px;white-space:nowrap;">${r.ts}</td>
+    <td style="font-family:'DM Mono',monospace;font-size:11px;">${r.user}</td>
+    <td><span class="badge badge-gray" style="font-size:10px;">${r.role}</span></td>
+    <td><span class="badge ${actionColors[r.action] || 'badge-gray'}" style="font-size:10px;">${r.action}</span></td>
+    <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--navy);">${r.course}</td>
+    <td style="font-size:12px;color:var(--gray-600);max-width:220px;">${r.details}</td>
+    <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gray-400);">${r.ip}</td>
+    <td><span class="badge ${statusColors[r.status]}" style="font-size:10px;">${r.status}</span></td>
+  </tr>`).join('');
+}
+function filterAudit() { renderAudit(); }
+
+// ═══════════════════════════════════
+// MODALS
+// ═══════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openDeleteModal(label) {
+  document.getElementById('deleteCourseLabel').textContent = label;
+  openModal('deleteModal');
+}
+function confirmDelete() {
+  closeModal('deleteModal');
+  showToast('Course dropped successfully.', 'success');
+}
+function submitAddCourse() {
+  const id = document.getElementById('newCourseID').value.trim();
+  if (!id) { showToast('⚠️ Course ID is required.', 'error'); return; }
+  if (!/^[A-Z]+-\d{4}-[A-Z]$/.test(id)) { showToast('⚠️ Invalid CourseID format. Use DEPT-NNNN-SECTION.', 'error'); return; }
+  closeModal('addCourseModal');
+  showToast(`✅ Course section ${id} created.`, 'success');
+}
+function submitEdit() {
+  closeModal('editModal');
+  showToast('✅ Course section updated. Change logged to Audit Log.', 'success');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════
+// TOAST
+// ═══════════════════════════════════
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// ═══════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════
+function exportCSV() {
+  showToast('📥 Export started. File will download shortly.', 'info');
+  const headers = ['CourseID','Title','Instructor','Days','Credits','Seats','Status'];
+  const rows = catalogData.map(r => [r.courseID,r.title,r.instructor,r.days,r.credits,r.seats,r.status]);
+  let csv = headers.join(',') + '\n' + rows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'gsu_courses_export.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ═══════════════════════════════════
+// WAITLIST FILTER
+// ═══════════════════════════════════
+function filterWaitlist(val) {
+  const rows = document.querySelectorAll('#waitlistBody tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  renderCatalog();
+  renderAudit();
+});
+</script>
+</body>
+</html>
